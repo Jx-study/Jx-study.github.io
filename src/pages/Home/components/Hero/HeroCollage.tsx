@@ -1,7 +1,9 @@
 import type { CSSProperties } from 'react'
 import type { HeroPhoto } from '@/types'
 import { displayIndex } from '@/data'
+import { useImageStatus } from '@/hooks/useImageStatus'
 import Placeholder from '@/components/ui/Placeholder'
+import Skeleton from '@/components/ui/Skeleton'
 import s from './Hero.module.scss'
 
 // 入場 delay（秒），依照片順序遞增
@@ -29,8 +31,9 @@ export default function HeroCollage({ photos }: HeroCollageProps) {
             {column.map((photo) => {
               const slot = photos.indexOf(photo)
               return (
+                // key 綁 src，換圖時重建使載入狀態歸零
                 <Tile
-                  key={slot}
+                  key={photo.src ?? slot}
                   photo={photo}
                   slot={slot}
                   priority={slot < PRIORITY_COUNT}
@@ -53,6 +56,9 @@ interface TileProps {
 // 單格拍立得相框，外層視差、內層入場
 function Tile({ photo, slot, priority }: TileProps) {
   const [fx, fy] = photo.from
+  const { status, ref, onLoad, onError } = useImageStatus()
+
+  const loaded = status === 'loaded'
 
   // rotate / --fx / --fy / 視差係數皆來自資料
   const shift: CSSProperties = { '--pf': `${photo.parallax}px` } as CSSProperties
@@ -67,17 +73,24 @@ function Tile({ photo, slot, priority }: TileProps) {
     <div className={s.tile} style={shift} data-hide-at={photo.hideAt ?? undefined}>
       <figure className={s.frame} style={frame}>
         <div className={s.photo}>
-          {photo.src ? (
-            <img
-              className={s.img}
-              src={photo.src}
-              alt={photo.alt}
-              width={photo.width}
-              height={photo.height}
-              loading={priority ? 'eager' : 'lazy'}
-              fetchPriority={priority ? 'high' : 'auto'}
-              decoding="async"
-            />
+          {photo.src && status !== 'error' ? (
+            <>
+              {!loaded && <Skeleton />}
+              <img
+                ref={ref}
+                className={s.img}
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                loading={priority ? 'eager' : 'lazy'}
+                fetchPriority={priority ? 'high' : 'auto'}
+                decoding="async"
+                data-loaded={loaded}
+                onLoad={onLoad}
+                onError={onError}
+              />
+            </>
           ) : (
             // 中性編號，不當成已有內容
             <Placeholder label={`PHOTO ${displayIndex(slot)}`} />

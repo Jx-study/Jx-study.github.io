@@ -365,7 +365,9 @@ $letter-stagger: 32ms; // 逐字母入場間隔
 }
 
 .photo {
+  position: relative; // Skeleton 定位基準
   overflow: hidden;
+  background: var(--paper-2);
   border-radius: 1px;
 }
 
@@ -376,6 +378,12 @@ $letter-stagger: 32ms; // 逐字母入場間隔
   height: auto;
   max-height: min(18.75rem, calc((min(100svh - #{v.$nav-h}, 60rem) - 11.875rem) / 2));
   object-fit: cover;
+  opacity: 0;
+  transition: opacity v.$dur-slow ease;
+
+  &[data-loaded='true'] {
+    opacity: 1;
+  }
 
   @include m.hero-sm {
     max-height: 15rem;

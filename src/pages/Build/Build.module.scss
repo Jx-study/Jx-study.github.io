@@ -1,0 +1,24 @@
+.page {
+  @include m.container;
+
+  padding-top: v.$space-page-top;
+}
+
+// 沒有預覽時列表吃滿容器
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  padding-top: clamp(1.75rem, 4vw, 3rem);
+}
+
+// 左列表、右 sticky 預覽，窄螢幕收成單欄
+.withPreview {
+  // 列表優先給寬度，免技術棧被擠成兩行
+  grid-template-columns: minmax(37.5rem, 1fr) minmax(0, 25rem);
+
+  @include m.stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

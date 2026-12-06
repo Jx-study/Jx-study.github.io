@@ -1,10 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- 行動版網址列底色，對應亮暗兩套 --paper -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f5f0" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111513" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>jx-study-github-io</title>
+    <title>鄭錦鑫 Julian ・ 作品集</title>
+    <meta name="description" content="鄭錦鑫的作品集：專案與紀錄。" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&family=LXGW+WenKai+TC:wght@400&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // 首次繪製前套用主題，避免暗色使用者看到白底閃爍
+      // 優先序須與 useTheme 一致（localStorage -> 系統偏好）
+      (function () {
+        try {
+          var stored = localStorage.getItem('jx-theme')
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+          document.documentElement.setAttribute('data-theme', theme)
+          document.documentElement.style.colorScheme = theme
+          // 語言偏好，鍵名須與 i18n/locale.ts 一致
+          if (localStorage.getItem('jx-locale') === 'en') document.documentElement.lang = 'en'
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

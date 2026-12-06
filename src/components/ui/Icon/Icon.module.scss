@@ -1,0 +1,7 @@
+// vertical-align 拉回文字視覺中線
+// flex-shrink 0 免窄螢幕被壓扁
+.icon {
+  display: inline-block;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+}

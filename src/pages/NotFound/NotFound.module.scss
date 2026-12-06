@@ -1,0 +1,5 @@
+.page {
+  @include m.container(v.$container-narrow);
+
+  padding-top: v.$space-page-top;
+}

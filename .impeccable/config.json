@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-08-21T16:57:22.040Z",
+        "reason": "Typography locked in Claude Design canvas 'JX Portfolio.dc.html' and recorded in DESIGN.md 第三章 as the Body face of a 4-tier system (Manrope display / Instrument Sans body / JetBrains Mono metadata / Caveat hand). Distinctiveness carried by Manrope + Caveat; body face is deliberately neutral for long-form legibility."
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "v.$ease-spring",
+        "createdAt": "2026-08-29T09:27:16.924Z",
+        "reason": "False positive: name-based match. $ease-spring resolves to cubic-bezier(0.2,0.8,0.2,1) in src/styles/_vars.scss - both control-point Y values are within [0,1], so the curve is monotonic with no overshoot. It is a standard decelerating ease, not a bounce/elastic curve."
+      }
+    ]
+  }
+}

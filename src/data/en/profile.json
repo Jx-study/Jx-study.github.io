@@ -1,0 +1,122 @@
+{
+  "name": {
+    "zh": "鄭錦鑫",
+    "en": "TEE JIN XIN",
+    "nickname": "Julian"
+  },
+  "headline": [
+    "things.",
+    "often.",
+    "further."
+  ],
+  "verbs": [
+    [
+      "Build",
+      "Ship",
+      "Debug"
+    ],
+    [
+      "Move",
+      "Climb",
+      "Ride"
+    ],
+    [
+      "Explore",
+      "Wander",
+      "Map"
+    ]
+  ],
+  "intro": "TBD ・ 自我介紹文案待補。",
+  "facts": [
+    {
+      "label": "NAME",
+      "value": "Tee Jin Xin (Julian)"
+    },
+    {
+      "label": "BASED",
+      "value": "Taiwan"
+    },
+    {
+      "label": "FROM",
+      "value": "Malaysia"
+    },
+    {
+      "label": "EDUCATION",
+      "value": "National Taipei University of Technology · Computer Science and Information Engineering"
+    }
+  ],
+  "heroPhotos": [
+    {
+      "src": "/hero/hero-1.jpg",
+      "alt": "Yushan Main Peak summit",
+      "width": 7952,
+      "height": 5304,
+      "caption": "Yushan · 20260908",
+      "rotate": 1.4,
+      "from": [
+        66,
+        -42
+      ],
+      "parallax": 14
+    },
+    {
+      "src": "/hero/hero-2.jpg",
+      "alt": "North Coast cycling view",
+      "width": 4608,
+      "height": 3456,
+      "caption": "North Coast Ride · 20251221",
+      "rotate": -2.0,
+      "from": [
+        78,
+        -26
+      ],
+      "parallax": 18
+    },
+    {
+      "src": "/hero/hero-3.jpg",
+      "alt": "NTUT CSIE FY114 Capstone Project Competition Honorable Mention",
+      "width": 4032,
+      "height": 3024,
+      "caption": "Capstone Award · 20260611",
+      "rotate": -1.6,
+      "from": [
+        48,
+        56
+      ],
+      "parallax": 20,
+      "hideAt": 720
+    },
+    {
+      "src": "/hero/hero-4.jpg",
+      "alt": "NTUT Sports Day 3000m race (11'18\"69)",
+      "width": 4284,
+      "height": 5712,
+      "caption": "3000m 11'18\"69 · 20250318",
+      "rotate": 1.8,
+      "from": [
+        60,
+        44
+      ],
+      "parallax": 24,
+      "hideAt": 720
+    }
+  ],
+  "contact": [
+    {
+      "label": "GITHUB",
+      "value": "github.com/Jx-study",
+      "href": "https://github.com/Jx-study"
+    },
+    {
+      "label": "EMAIL",
+      "value": "jinxintee@gmail.com",
+      "href": "mailto:jinxintee@gmail.com"
+    },
+    {
+      "label": "RESUME",
+      "value": "PDF · TBD",
+      "href": "#"
+    }
+  ],
+  "footerHeadline": "Drop me a line anytime"
+}

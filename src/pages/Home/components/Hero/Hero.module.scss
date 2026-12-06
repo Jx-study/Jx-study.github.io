@@ -1,0 +1,450 @@
+// 動畫全在 CSS，JS 只寫 --px/--py 與換詞 index
+
+$parallax-y-ratio: 0.78; // 視差 y 係數對 x 的比例
+$letter-stagger: 32ms; // 逐字母入場間隔
+
+@keyframes tilein {
+  from {
+    opacity: 0;
+    translate: var(--fx, 0) var(--fy, 0);
+    scale: 0.94;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+// H1 逐行左滑入，其餘文字用 linein
+@keyframes slidein {
+  from {
+    opacity: 0;
+    translate: -2rem 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes linein {
+  from {
+    opacity: 0;
+    translate: 0 0.42em;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes letterin {
+  from {
+    opacity: 0;
+    translate: 0 0.5em;
+    rotate: -5deg;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
+@keyframes letterout {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  to {
+    opacity: 0;
+    translate: 0 -0.34em;
+  }
+}
+
+@keyframes heroexit {
+  to {
+    translate: 0 var(--exit, -3.75rem);
+    opacity: 0.28;
+  }
+}
+
+.hero {
+  position: relative;
+  // 照片從框外滑入不能出捲軸，hidden 會讓 sticky 失效
+  overflow: clip;
+  // 桌機嚴格限制在 100svh - Nav 內，超高螢幕設上限
+  min-height: min(calc(100vh - #{v.$nav-h}), 60rem);
+  min-height: min(calc(100svh - #{v.$nav-h}), 60rem);
+  max-height: min(calc(100vh - #{v.$nav-h}), 60rem);
+  max-height: min(calc(100svh - #{v.$nav-h}), 60rem);
+  display: flex;
+  align-items: center;
+  padding-block: clamp(1.25rem, 3vw, 2.5rem);
+
+  @include m.hero-sm {
+    min-height: min(calc(100vh - #{v.$nav-h-mobile}), 60rem);
+    min-height: min(calc(100svh - #{v.$nav-h-mobile}), 60rem);
+    max-height: none;
+  }
+}
+
+.grid {
+  width: 100%;
+
+  @include m.container;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+  gap: clamp(1.625rem, 4vw, 4rem);
+  align-items: center;
+
+  @include m.hero-lg {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+  }
+
+  @include m.hero-sm {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.875rem, 7vw, 2.875rem);
+  }
+}
+
+// 文字欄
+
+// 視差與退場分兩層，同一元素會互搶 translate
+.textShift {
+  translate: calc(var(--px, 0) * -0.375rem) calc(var(--py, 0) * -4px);
+  transition: translate 600ms v.$ease-out;
+}
+
+.headline {
+  margin: 0;
+
+  @include m.display(v.$fs-hero);
+
+  line-height: 1.02;
+  letter-spacing: -0.038em;
+
+  @include m.hero-sm {
+    font-size: v.$fs-hero-mobile;
+  }
+}
+
+.line,
+.lineMuted {
+  position: relative;
+  display: block;
+  white-space: nowrap;
+  animation: slidein 0.56s cubic-bezier(0.2, 0.9, 0.1, 1) both;
+  animation-delay: var(--line-delay, 0s);
+
+  // 各行起始 delay，逐字母動畫也從這裡起算
+  &:nth-child(1) {
+    --line-delay: 0.12s;
+  }
+
+  &:nth-child(2) {
+    --line-delay: 0.22s;
+  }
+
+  &:nth-child(3) {
+    --line-delay: 0.32s;
+  }
+
+  + .line,
+  + .lineMuted {
+    margin-top: 0.06em;
+  }
+}
+
+// 第三行整行灰，作為視覺收尾
+.lineMuted {
+  color: var(--ink-3);
+}
+
+// 寬度等於現役詞；nowrap 免長詞從中間斷行
+.verb {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+// 尾字疊在動詞起點，右移 --verb-w（CyclingVerb 量得）
+// 位移用 translate，換詞時可 transition
+.tail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding-left: 0.24em; // 前導空白，隨字級縮放
+  translate: var(--verb-w, 0) 0;
+  transition: translate v.$dur-mid cubic-bezier(0.23, 1, 0.32, 1) var(--tail-delay, 0s);
+}
+
+.word {
+  // ResizeObserver 不回報 inline 元素尺寸
+  display: inline-block;
+
+  // 現役詞撐出 .verb 寬度，其餘疊上去跑 letterout
+  &[data-active='true'] {
+    position: relative;
+  }
+
+  &[data-active='false'] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+.letter {
+  display: inline-block;
+
+  // 進場逐字母，退場整詞一起走免與下一詞重疊
+  .word[data-active='true'] & {
+    // --i 是字母位置，由 CyclingVerb 給
+    animation: letterin 0.52s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    animation-delay: calc(var(--line-delay, 0s) + var(--i, 0) * #{$letter-stagger});
+  }
+
+  .word[data-active='false'] & {
+    animation: letterout 0.28s ease-in both;
+    animation-delay: 0s;
+  }
+}
+
+.intro {
+  margin: clamp(1.25rem, 2.4vw, 1.875rem) 0 0;
+  max-width: 30ch;
+  color: var(--ink-2);
+  font-size: clamp(0.9375rem, 1.3vw, 1.0625rem);
+  line-height: 1.62;
+  text-wrap: pretty;
+  animation: linein 0.8s v.$ease-spring 0.42s both;
+}
+
+.facts {
+  margin: clamp(1.25rem, 2.6vw, 1.875rem) 0 0;
+  max-width: 20rem;
+  display: grid;
+  animation: linein 0.8s v.$ease-spring 0.52s both;
+
+  // 矮螢幕先犧牲事實列，保住標題與拼貼
+  @include m.hero-short {
+    display: none;
+  }
+}
+
+.actions {
+  margin: clamp(1.125rem, 2.2vw, 1.625rem) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  animation: linein 0.8s v.$ease-spring 0.6s both;
+}
+
+.action,
+.actionPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.8125rem;
+  border-radius: v.$radius-sm;
+  border: 1px solid var(--line);
+  transition:
+    background v.$dur-fast ease,
+    border-color v.$dur-fast ease,
+    color v.$dur-fast ease;
+
+  @include m.mono(v.$fs-meta-xs, 0.1em);
+}
+
+.action {
+  background: var(--paper-2);
+  color: var(--ink-2);
+
+  @include m.hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+.actionPrimary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper-2);
+
+  @include m.hover {
+    background: var(--accent-deep);
+    border-color: var(--accent-deep);
+    color: var(--paper-2);
+  }
+}
+
+// 拼貼：兩欄瀑布流，各張依照片原比例伸縮
+
+.collage {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.625rem, 1.4vw, 1.125rem);
+  width: 100%;
+  justify-self: end;
+
+  @include m.hero-sm {
+    max-width: 22.5rem;
+  }
+}
+
+.collageExit {
+  flex: 1;
+  min-width: 0;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+
+  // 兩欄 padding 方向相反，上下錯開
+  &[data-col='left'] {
+    padding-bottom: clamp(0.75rem, 3vh, 2.375rem);
+  }
+
+  &[data-col='right'] {
+    padding-top: clamp(1.125rem, 4vh, 3.25rem);
+  }
+
+  @include m.hero-sm {
+    &[data-col='right'] {
+      padding-top: clamp(0.875rem, 5vw, 1.75rem);
+    }
+  }
+}
+
+.tile {
+  // --pf 由資料給
+  translate: calc(var(--px, 0) * var(--pf, 0))
+    calc(var(--py, 0) * var(--pf, 0) * #{$parallax-y-ratio});
+  transition: translate 500ms v.$ease-out;
+
+  // 窄螢幕由外圈逐步收掉照片
+  &[data-hide-at='900'] {
+    @include m.hero-md {
+      display: none;
+    }
+  }
+
+  &[data-hide-at='720'] {
+    @include m.hero-sm {
+      display: none;
+    }
+  }
+}
+
+// 拍立得白框，下方留寬白邊放短字
+.frame {
+  display: flex;
+  flex-direction: column;
+  background: var(--frame);
+  border: 1px solid var(--line);
+  border-radius: v.$radius-xs;
+  padding: clamp(0.375rem, 0.6vw, 0.5rem) clamp(0.375rem, 0.6vw, 0.5rem) clamp(1rem, 1.8vw, 1.375rem);
+  box-shadow:
+    0 2px 0 var(--line),
+    var(--shadow);
+  // rotate、--fx、--fy、delay 來自資料
+  animation: tilein 1s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+
+.photo {
+  overflow: hidden;
+  border-radius: 1px;
+}
+
+// 依原比例呈現，高度上限隨視窗扣掉 Nav 動態縮放，確保每欄兩張不超出 100svh - Nav
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(18.75rem, calc((min(100svh - #{v.$nav-h}, 60rem) - 11.875rem) / 2));
+  object-fit: cover;
+
+  @include m.hero-sm {
+    max-height: 15rem;
+  }
+}
+
+.caption {
+  padding-top: clamp(5px, 0.6vw, 0.5rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 0;
+}
+
+.captionText {
+  @include m.mono(0.625rem, 0.08em);
+
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// 捲動退場，不支援 scroll-driven 的瀏覽器就不退場
+@supports (animation-timeline: view()) {
+  .textExit,
+  .collageExit {
+    animation: heroexit linear both;
+    animation-timeline: view(block);
+    animation-range: exit 0% exit 100%;
+    will-change: translate, opacity;
+  }
+
+  // 三段視差：文字最慢、右欄最快
+  .textExit {
+    --exit: -26px;
+  }
+
+  .collageExit[data-exit='left'] {
+    --exit: -74px;
+  }
+
+  .collageExit[data-exit='right'] {
+    --exit: -124px;
+  }
+}
+
+// 整組 animation:none，只縮時長逐字母仍會閃
+@include m.reduce-motion {
+  .line,
+  .lineMuted,
+  .letter,
+  .intro,
+  .facts,
+  .actions,
+  .frame,
+  .textExit,
+  .collageExit {
+    animation: none;
+  }
+
+  .textShift,
+  .tile,
+  .tail {
+    transition: none;
+  }
+
+  // 非現役詞只為動畫疊放，一律隱藏
+  .word[data-active='false'] {
+    visibility: hidden;
+  }
+}

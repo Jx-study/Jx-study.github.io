@@ -1,0 +1,19 @@
+.skeleton {
+  @include m.stripes;
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.label {
+  color: var(--ink-3);
+  background: var(--paper-2);
+  padding: 4px 0.625rem;
+  border: 1px solid var(--line);
+
+  @include m.mono(v.$fs-meta-xs, 0.12em);
+
+  text-transform: uppercase;
+}

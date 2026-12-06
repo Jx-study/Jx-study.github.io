@@ -1,0 +1,61 @@
+// 左標題、右說明，m.stack 以下疊成單欄
+.header {
+  display: grid;
+  grid-template-columns: 1fr 22.5rem;
+  gap: clamp(1.25rem, 4vw, 4rem);
+  align-items: end;
+
+  @include m.stack {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+
+// 底線與上方留白一起給，不畫線時間距由頁面決定
+.ruled {
+  padding-bottom: clamp(1.75rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+
+// 窄容器扣掉右欄後大標會斷行，一律單欄
+// 由頁面傳 narrow，斷點只量得到視窗寬
+.narrow {
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+// 手寫體 eyebrow，僅 MOVE / EXPLORE
+.hand {
+  color: var(--sage);
+
+  @include m.hand(1.5rem);
+
+  line-height: 1;
+
+  // 與下方 mono 小標拉開
+  + .kicker {
+    margin-top: 0.625rem;
+  }
+}
+
+.kicker {
+  margin: 2px 0 0.875rem;
+  color: var(--ink-3);
+
+  @include m.mono(v.$fs-meta-sm, 0.16em);
+}
+
+.title {
+  @include m.display(v.$fs-page-title);
+  @include m.heading-wrap;
+
+  letter-spacing: -0.035em;
+}
+
+.intro {
+  max-width: 44ch;
+  color: var(--ink-2);
+  font-size: v.$fs-body-sm;
+  line-height: 1.65;
+  text-wrap: pretty;
+}

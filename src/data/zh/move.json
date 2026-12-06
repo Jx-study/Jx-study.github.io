@@ -1,0 +1,18 @@
+{
+  "eyebrow": "keeping score",
+  "title": "跑步紀錄",
+  "intro": "",
+  "groups": [
+    {
+      "title": "Running",
+      "items": [
+        { "label": "800m", "value": "2'24\"17", "featured": true },
+        { "label": "3000m", "value": "11'18\"69", "featured": true },
+        { "label": "5K PB", "value": "20'21\"", "featured": true },
+        { "label": "10K PB", "value": "44'09\"", "featured": true },
+        { "label": "半馬 PB", "value": "1h 46'59\"", "featured": true }
+      ]
+    }
+  ],
+  "note": null
+}

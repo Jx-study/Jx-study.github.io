@@ -1,0 +1,16 @@
+.placeholder {
+  @include m.stripes;
+
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+}
+
+.label {
+  color: var(--ink-3);
+  text-align: center;
+
+  @include m.mono(v.$fs-meta-xs, 0.12em);
+}

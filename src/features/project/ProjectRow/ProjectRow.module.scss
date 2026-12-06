@@ -1,0 +1,169 @@
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: start;
+  padding-block: v.$space-row;
+
+  @include m.ruled-row;
+
+  transition:
+    transform v.$dur-mid v.$ease-out,
+    color v.$dur-mid v.$ease-out;
+
+  @include m.hover {
+    transform: translateX(0.625rem);
+    color: var(--accent);
+  }
+
+  @include m.compact {
+    grid-template-columns: 3.25rem 1fr;
+  }
+}
+
+// 首頁精選的專案名比 BUILD 頁略小
+.featured .name {
+  font-size: v.$fs-project-featured;
+}
+
+// 有截圖才套，右側多一欄縮圖
+.withThumb {
+  grid-template-columns: 4.5rem 1fr 16.25rem;
+
+  @include m.compact {
+    grid-template-columns: 3.25rem 1fr;
+  }
+}
+
+.index {
+  color: var(--sage);
+  padding-top: 0.375rem;
+
+  @include m.mono(v.$fs-meta, 0.14em);
+}
+
+.body {
+  display: block;
+  min-width: 0;
+}
+
+.name {
+  display: block;
+
+  // BUILD 頁尺寸，首頁精選由 .featured .name 覆寫
+  @include m.display(v.$fs-project);
+
+  // 跟隨 .row 的 hover 色
+  color: inherit;
+}
+
+// 點擊範圍與焦點框撐滿整列
+.link {
+  color: inherit;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1; // 蓋過有定位的縮圖
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+.tagline {
+  display: block;
+  margin-top: 0.625rem;
+  max-width: 46ch;
+  color: var(--ink-2);
+  font-size: v.$fs-body-sm;
+  text-wrap: pretty;
+}
+
+// 團隊專案的角色與貢獻數據
+.teamLine {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--ink-3);
+
+  @include m.mono(v.$fs-meta-sm, 0.04em);
+}
+
+// 標籤列：專案性質、分工、技術棧同一行流動排列
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.625rem;
+  margin-top: 0.875rem;
+
+  // 有 title 說明的標籤浮到連結層之上，hover 才看得到提示
+  [title] {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+// 分工標籤前的引導字，本身不是標籤
+.tagsLabel {
+  color: var(--ink-3);
+
+  @include m.mono(v.$fs-meta-xs, 0.06em);
+}
+
+// 縮圖（僅首頁）
+.thumb {
+  position: relative;
+  display: block;
+  opacity: 0.6;
+  filter: saturate(0.5);
+  transition:
+    opacity v.$dur-mid ease,
+    filter v.$dur-mid ease,
+    scale v.$dur-mid v.$ease-out;
+
+  .row:hover &,
+  .row:focus-within & {
+    opacity: 1;
+    filter: none;
+    scale: 1.025;
+  }
+
+  @include m.compact {
+    display: none;
+  }
+}
+
+.shots {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 4px 0.5rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  color: var(--ink-3);
+  opacity: 0;
+  translate: 0 0.375rem;
+  transition:
+    opacity v.$dur-mid ease,
+    translate v.$dur-mid v.$ease-out;
+
+  @include m.mono(v.$fs-meta-xs, 0.12em);
+
+  .row:hover &,
+  .row:focus-within & {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

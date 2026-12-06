@@ -1,0 +1,31 @@
+.note {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 32.5rem;
+  margin-top: clamp(2.25rem, 5vw, 4rem);
+  padding: 1.375rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  rotate: -0.6deg;
+
+  // 手機版 rotate 歸零
+  @include m.mobile {
+    rotate: 0deg;
+  }
+}
+
+.hand {
+  color: var(--accent);
+
+  // 字級夠大，陶土橘對便條底色的對比才達標
+  @include m.hand(1.5rem);
+
+  line-height: 1.2;
+}
+
+.body {
+  color: var(--ink-3);
+  line-height: 1.7;
+
+  @include m.mono(v.$fs-meta-sm, 0.02em);
+}

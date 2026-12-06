@@ -1,0 +1,21 @@
+// main 不隨路由 remount，轉場在同一節點上跑
+.main {
+  opacity: 1;
+  transition:
+    opacity v.$dur-fast ease,
+    translate v.$dur-mid v.$ease-out;
+
+  &[data-fading='true'] {
+    opacity: 0;
+    translate: 0 0.625rem;
+  }
+
+  @include m.reduce-motion {
+    transition: none;
+  }
+
+  // main 只是 skip link 的落點，不畫整頁外框
+  &:focus {
+    outline: none;
+  }
+}

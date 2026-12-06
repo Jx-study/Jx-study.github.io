@@ -1,0 +1,32 @@
+.preview {
+  position: sticky;
+  top: clamp(6.5rem, 26vh, 15rem);
+
+  // 單欄時預覽會與列表脫節，整塊收掉
+  @include m.stack {
+    display: none;
+  }
+}
+
+// 專案截圖只用細線，不套白框
+.figure {
+  border: 1px solid var(--line);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  color: var(--ink-3);
+
+  @include m.mono(v.$fs-meta-sm, 0.1em);
+}
+
+.name {
+  color: var(--ink);
+}
+
+.timeline {
+  text-align: right;
+}

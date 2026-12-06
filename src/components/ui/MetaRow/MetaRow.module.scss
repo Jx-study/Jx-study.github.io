@@ -1,0 +1,32 @@
+.row {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+
+  // 值換行時標籤仍對齊第一行，baseline 會讓它沉到末行
+  align-items: start;
+  padding-block: 0.875rem;
+
+  @include m.ruled-row;
+
+  @include m.mobile {
+    grid-template-columns: 5.25rem 1fr;
+    gap: 0.75rem;
+  }
+}
+
+.label {
+  color: var(--ink-3);
+
+  @include m.mono(v.$fs-meta-xs, 0.14em);
+
+  // 標籤字級較小，補 padding 對齊值的第一行
+  padding-top: 2px;
+  text-transform: uppercase;
+}
+
+.value {
+  margin: 0;
+  color: var(--ink);
+  font-size: v.$fs-body-sm;
+}

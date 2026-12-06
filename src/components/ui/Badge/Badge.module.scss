@@ -1,0 +1,45 @@
+.badge {
+  display: inline-block;
+  white-space: nowrap;
+
+  @include m.mono(v.$fs-meta-xs, 0.06em);
+}
+
+// 實心標籤：淺底、同色系細框、直角，只差色組
+.solo,
+.team,
+.role,
+.stack {
+  padding: 3px 0.5rem;
+  border: 1px solid;
+}
+
+.solo {
+  color: var(--tag-solo);
+  background: var(--tag-solo-bg);
+  border-color: var(--tag-solo-line);
+}
+
+.team {
+  color: var(--tag-team);
+  background: var(--tag-team-bg);
+  border-color: var(--tag-team-line);
+}
+
+// 團隊專案中負責的部分
+.role {
+  color: var(--tag-role);
+  background: var(--tag-role-bg);
+  border-color: var(--tag-role-line);
+}
+
+// 中性灰，與上面三個分類色區隔
+.stack {
+  color: var(--tag-stack);
+  background: var(--tag-stack-bg);
+  border-color: var(--tag-stack-line);
+}
+
+.meta {
+  color: var(--ink-3);
+}

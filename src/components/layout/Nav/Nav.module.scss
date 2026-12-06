@@ -1,0 +1,196 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: v.$z-nav;
+  background: color-mix(in oklab, var(--paper) 88%, transparent);
+  backdrop-filter: blur(0.625rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.inner {
+  @include m.container;
+
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-block: 0.875rem;
+
+  @include m.mobile {
+    gap: 1rem;
+    // 配合 44px 選單按鈕
+    padding-block: 0.625rem;
+  }
+}
+
+.brand {
+  @include m.display(1.0625rem);
+
+  letter-spacing: -0.01em;
+
+  span {
+    color: var(--accent);
+  }
+
+  @include m.mobile {
+    @include m.hit-area;
+  }
+}
+
+.spacer {
+  flex: 1;
+}
+
+.links {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1rem, 3vw, 2.375rem);
+
+  // 手機改用 hamburger 選單
+  @include m.mobile {
+    display: none;
+  }
+}
+
+.link {
+  display: grid;
+  gap: 3px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color v.$dur-fast ease,
+    translate v.$dur-mid v.$ease-out;
+
+  &[aria-current='page'] {
+    border-bottom-color: var(--accent);
+  }
+
+  @include m.hover {
+    translate: 0 -2px;
+  }
+}
+
+.linkLabel {
+  @include m.mono(v.$fs-meta-sm, 0.16em);
+}
+
+.linkSub {
+  font-size: v.$fs-meta-xs;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+// 手機 hamburger
+
+.menuButton {
+  display: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.625rem;
+  color: var(--ink);
+
+  @include m.mobile {
+    display: grid;
+  }
+
+  @include m.hover {
+    color: var(--accent);
+  }
+}
+
+// 下拉選單，貼在導覽列下方
+// 關閉時的 inert 由 Nav.tsx 設，這裡只管視覺
+.menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  z-index: 1;
+  padding: 0.5rem v.$gutter 1.25rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+  translate: 0 -0.5rem;
+  pointer-events: none;
+  transition:
+    opacity v.$dur-fast ease,
+    translate v.$dur-mid v.$ease-out;
+
+  @include m.mobile {
+    display: block;
+  }
+
+  &[data-open='true'] {
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+  }
+}
+
+.menuLink {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 3.25rem;
+  padding-block: 1rem;
+
+  @include m.ruled-row;
+
+  &:first-child {
+    border-top: 0;
+  }
+
+  &[aria-current='page'] .linkLabel {
+    color: var(--accent);
+  }
+
+  // 選單有空間，子標籤放大當說明
+  .linkSub {
+    font-size: v.$fs-meta-sm;
+  }
+}
+
+.menuTheme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+
+  @include m.ruled-row;
+}
+
+.menuThemeLabel {
+  color: var(--ink-3);
+
+  @include m.mono(v.$fs-meta-sm, 0.14em);
+}
+
+// 選單外的遮罩，點了就關
+.scrim {
+  display: none;
+  // 相對 sticky 的 .nav，從導覽列底部蓋一個視窗高
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  height: 100vh;
+  background: color-mix(in oklab, var(--paper) 70%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity v.$dur-mid ease;
+
+  @include m.mobile {
+    display: block;
+  }
+
+  &[data-open='true'] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@include m.reduce-motion {
+  .menu,
+  .scrim {
+    transition: none;
+  }
+}

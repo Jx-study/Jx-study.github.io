@@ -1,0 +1,105 @@
+// 介面文字（中文為基準，英文版型別對齊此檔）
+// 內容事實在 data/zh，這裡只放按鈕、標籤、頁首與無障礙名稱
+
+export const zh = {
+  meta: {
+    title: '鄭錦鑫 Julian ・ 作品集',
+    description: '鄭錦鑫的作品集：專案與紀錄。',
+  },
+  skipLink: '跳至主要內容',
+  backToTop: '回到頂端',
+  nav: {
+    home: { sub: '起點', cursor: '回首頁', caption: '回首頁' },
+    build: { sub: '專案', cursor: '查看專案', caption: '專案' },
+    move: { sub: '訓練', cursor: '訓練紀錄', caption: '訓練紀錄' },
+    explore: { sub: '戶外', cursor: '戶外紀錄', caption: '戶外紀錄' },
+    notes: { sub: '筆記', cursor: '閱讀筆記', caption: '短篇筆記' },
+    menuOpen: '開啟選單',
+    menuClose: '關閉選單',
+    themeLabel: '主題',
+    languageLabel: '語言',
+    primaryAria: '主要導覽',
+    footerAria: '頁尾導覽',
+  },
+  theme: {
+    group: '色彩主題',
+    light: '淺色',
+    dark: '深色',
+    system: '跟隨系統',
+  },
+  language: {
+    group: '語言',
+    zh: '中文',
+    en: 'English',
+  },
+  home: {
+    buildLink: '全部專案',
+    moveEmpty: '數據待補，真的跑出來再填。',
+    moveLink: '訓練紀錄',
+    exploreEyebrow: 'out there',
+    exploreText: '走出門的紀錄。山、海、路上隨手拍的東西。',
+    exploreLink: '戶外紀錄',
+    notesEyebrow: 'field notes',
+    notesTitle: '筆記',
+    notesLink: '全部筆記',
+  },
+  build: {
+    kicker: 'BUILD / 專案',
+    title: '做過的東西',
+  },
+  move: {
+    kicker: 'MOVE / 訓練',
+  },
+  explore: {
+    hand: 'out there',
+    kicker: 'EXPLORE / 戶外',
+    kickerMore: '還有更多',
+    title: '走過的地方',
+    intro: '偶爾上山、偶爾騎遠一點。照片與地點紀錄，慢慢累積。',
+    zoomAria: (title: string) => `放大照片：${title}`,
+    zoomCursor: '放大照片',
+    photoPending: 'TRAIL PHOTO',
+  },
+  notes: {
+    kicker: 'NOTES / 筆記',
+    title: '筆記',
+    intro: '寫程式時想到的短篇。不是教學文，是自己的紀錄。',
+    empty: '還沒有筆記，寫好再放上來，不放示意標題。',
+    emptyDefault: '筆記待補。',
+  },
+  notFound: {
+    kicker: '404 / NOT FOUND',
+    title: '找不到這個頁面',
+    intro: '連結可能過期，或網址打錯了。從下面的入口回到有內容的地方。',
+    linksAria: '其他頁面',
+  },
+  project: {
+    empty: '專案資料待補。',
+    solo: '個人專案',
+    soloTitle: '個人獨立完成，不含團隊分工',
+    teamTitle: '與隊友協作完成，右側標示我負責的範圍',
+    duties: '負責',
+    shotPending: '截圖待補',
+    shots: 'SHOTS',
+  },
+  detail: {
+    back: 'BUILD / 專案',
+    openLive: '開啟線上版',
+    prev: '上一個',
+    next: '下一個',
+    pagerAria: '其他專案',
+  },
+  gallery: {
+    zoomAria: (caption: string) => `放大主圖：${caption}`,
+    zoomCursor: '放大檢視',
+    zoom: '放大',
+    thumbAria: (n: string) => `截圖 ${n}`,
+    thumbCursor: '切換圖片',
+    hintThumb: '點小圖切換',
+    hintArrows: '切換',
+    hintZoom: '點擊放大',
+    closeZoom: '關閉放大檢視',
+  },
+}
+
+export type Ui = typeof zh

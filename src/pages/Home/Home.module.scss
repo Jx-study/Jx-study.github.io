@@ -1,0 +1,79 @@
+.container {
+  padding-top: v.$space-section;
+
+  @include m.container;
+}
+
+// Field Notes 收窄，份量小於 BUILD
+.containerNotes {
+  padding-top: v.$space-section;
+
+  @include m.container(v.$container-notes);
+}
+
+.guides {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+
+  @include m.stack {
+    grid-template-columns: 1fr;
+  }
+}
+
+// MOVE 欄數據列
+.stats {
+  display: grid;
+  gap: 0.625rem;
+  max-width: 20rem;
+}
+
+// 兩端對齊，不同於 MetaRow 的固定欄寬
+.stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.5625rem;
+
+  @include m.ruled-row;
+
+  @include m.mono(0.7813rem, 0.06em);
+}
+
+.statLabel {
+  color: var(--ink-3);
+}
+
+// 數值跟隨導引欄的 hover 變色
+.statValue {
+  color: inherit;
+}
+
+.statsEmpty {
+  max-width: 20rem;
+  padding-top: 0.5625rem;
+  color: var(--ink-3);
+
+  @include m.ruled-row;
+
+  @include m.mono(v.$fs-meta-sm, 0.06em);
+}
+
+// EXPLORE 欄預告相片
+.photo {
+  max-width: 20rem;
+}
+
+.moreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  transition: color v.$dur-fast ease;
+
+  @include m.mono(v.$fs-meta, 0.1em);
+
+  @include m.hover {
+    color: var(--accent);
+  }
+}

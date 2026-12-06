@@ -1,0 +1,33 @@
+// 頁首滿版，路線背景才能鋪到視窗兩側
+.hero {
+  position: relative;
+}
+
+// 有路線時加高，標題貼底
+.withRoutes {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(23.75rem, 46vw, 36.25rem);
+}
+
+.heroInner {
+  position: relative;
+  width: 100%;
+
+  @include m.container;
+
+  padding-top: v.$space-page-top;
+}
+
+.page {
+  @include m.container;
+}
+
+// 放不下就自動少一欄，不必逐個斷點寫
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-top: clamp(2rem, 4.5vw, 3.5rem);
+  align-items: start;
+}

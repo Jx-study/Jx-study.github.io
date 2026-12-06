@@ -1,0 +1,137 @@
+.wrap {
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.label {
+  @include m.mono(v.$fs-meta-xs, 0.12em);
+
+  color: var(--ink-3);
+  min-width: 5.5ch;
+
+  @include m.mobile {
+    display: none;
+  }
+}
+
+// 軌道尺寸來源，thumb 與 .option 讀同一組 CSS 變數
+$opt-w: 1.5rem;
+$opt-h: 1.375rem;
+$opt-w-touch: 2.125rem;
+$opt-h-touch: 1.875rem;
+$icon: 0.875rem;
+$icon-touch: 1rem;
+$pad: 3px;
+
+// 實心圖示等 thumb 滑到位才浮現
+$solid-delay: 90ms;
+
+// 三段軌道：亮 / 暗 / 跟隨系統
+.track {
+  --opt-w: #{$opt-w};
+  --opt-h: #{$opt-h};
+  --icon: #{$icon};
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: $pad;
+  border-radius: v.$radius-pill;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  transition: border-color v.$dur-fast ease;
+
+  @include m.hover {
+    border-color: var(--accent);
+  }
+
+  // 觸控放大，不足處由 .option 的 hit-area 補
+  @include m.mobile {
+    --opt-w: #{$opt-w-touch};
+    --opt-h: #{$opt-h-touch};
+    --icon: #{$icon-touch};
+  }
+}
+
+// 滑動指示塊，位置由 --thumb-index 決定
+.thumb {
+  position: absolute;
+  top: $pad;
+  left: $pad;
+  width: var(--opt-w);
+  height: var(--opt-h);
+  border-radius: v.$radius-pill;
+  background: var(--sage);
+  // 步距取 .option 寬度，改寬度不錯位
+  translate: calc(var(--thumb-index) * var(--opt-w)) 0;
+  transition:
+    translate v.$dur-slow v.$ease-spring,
+    background v.$dur-slow ease;
+}
+
+.option {
+  position: relative;
+  z-index: 1;
+  width: var(--opt-w);
+  height: var(--opt-h);
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+  transition: color v.$dur-fast ease;
+
+  // 左右相鄰，只往上下延伸
+  @include m.mobile {
+    @include m.hit-area;
+  }
+
+  // 未選中縮小，突顯選中項
+  svg {
+    width: var(--icon);
+    height: var(--icon);
+    scale: 0.88;
+    transition: scale v.$dur-mid v.$ease-spring;
+  }
+
+  &[aria-checked='true'] {
+    // 壓在 --sage 的 thumb 上，用底色才有對比
+    color: var(--paper);
+
+    svg {
+      scale: 1;
+    }
+  }
+}
+
+// 線條版：未選中時顯示，選中立即淡出
+.line {
+  opacity: 0.5;
+  transition: opacity 120ms ease;
+
+  [aria-checked='true'] & {
+    opacity: 0;
+  }
+}
+
+// 實心版：選中時於 thumb 抵達後浮現
+.solid {
+  opacity: 0;
+  transition: opacity 160ms ease;
+
+  [aria-checked='true'] & {
+    opacity: 1;
+    transition-delay: $solid-delay;
+  }
+}
+
+@include m.reduce-motion {
+  .thumb,
+  .option,
+  .option svg,
+  .line,
+  .solid {
+    transition: none;
+    transition-delay: 0s;
+  }
+}

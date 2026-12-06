@@ -1,0 +1,35 @@
+.wrap {
+  transition:
+    rotate v.$dur-mid v.$ease-out,
+    scale v.$dur-mid v.$ease-out;
+
+  @include m.hover {
+    rotate: 0deg !important;
+    scale: 1.02;
+  }
+
+  // 手機一律擺正
+  @include m.mobile {
+    rotate: 0deg !important;
+  }
+}
+
+.frame {
+  @include m.photo-frame;
+}
+
+.caption {
+  padding: 0.75rem 4px 4px;
+}
+
+.title {
+  font-size: v.$fs-body-sm;
+  color: var(--ink);
+}
+
+.meta {
+  margin-top: 4px;
+  color: var(--ink-3);
+
+  @include m.mono(v.$fs-meta-xs, 0.1em);
+}

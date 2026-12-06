@@ -1,0 +1,26 @@
+.label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: v.$z-cursor-label;
+  display: inline-block;
+  padding: 5px 0.625rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity v.$dur-fast ease;
+  will-change: translate;
+
+  @include m.mono(v.$fs-meta-xs, 0.08em);
+
+  &[data-visible='true'] {
+    opacity: 1;
+  }
+
+  @include m.reduce-motion {
+    transition: none;
+  }
+}

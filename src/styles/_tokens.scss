@@ -1,0 +1,91 @@
+// 執行期可變的 token：顏色與字體
+// 會產生 CSS 輸出，只由 main.scss 匯入一次
+@use 'vars' as v;
+
+:root {
+  // 背景
+  --paper: #f6f5f0;
+  --paper-2: #fdfcf9;
+  --paper-3: #eceae2;
+
+  // 墨色文字
+  --ink: #19241e;
+  --ink-2: #4a574f;
+  --ink-3: #616b63;
+
+  // 線條與輔助色
+  --line: #dddad0;
+  --sage: #557060;
+  --sky: #9cb3be;
+  --accent: #c23b34;
+  --accent-deep: #552616;
+  --route-line: #d3cfc2; // MOVE 頁首路線背景
+
+  // 專案屬性標籤
+  --tag-team: #245c86;
+  --tag-team-bg: #d8e7f2;
+  --tag-team-line: #a0c3dc;
+  --tag-solo: #9c4a1f;
+  --tag-solo-bg: #f8e4d6;
+  --tag-solo-line: #e0ae8c;
+  --tag-role: #3d6147;
+  --tag-role-bg: #e0ebe2;
+  --tag-role-line: #a6c1ac;
+  --tag-stack: var(--ink-2);
+  --tag-stack-bg: var(--paper-3);
+  --tag-stack-line: var(--line);
+
+  // 材質
+  --frame: #ffffff;
+  --stripe: #e9e6dc;
+  --shadow: 0 18px 40px rgb(25 36 30 / 10%);
+
+  // 字體家族
+  --font-display: 'Manrope', 'Noto Sans TC', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', 'Noto Sans TC', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Noto Sans TC', ui-monospace, monospace;
+  --font-hand: 'Caveat', 'LXGW WenKai TC', cursive;
+
+  // 由 _vars 輸出，供 inline style 與 JS 使用
+  --gutter: #{v.$gutter};
+  --dur-fast: #{v.$dur-fast};
+  --dur-mid: #{v.$dur-mid};
+  --dur-slow: #{v.$dur-slow};
+  --dur-reveal: #{v.$dur-reveal};
+  --ease-out: #{v.$ease-out};
+  --ease-spring: #{v.$ease-spring};
+}
+
+:root[data-theme='dark'] {
+  --paper: #111513;
+  --paper-2: #181d1a;
+  --paper-3: #1d2320;
+
+  --ink: #eceae2;
+  --ink-2: #a9b2aa;
+  --ink-3: #808981;
+
+  --line: #2a312d;
+  --sage: #8fb09b;
+  --sky: #a6bac4;
+  --accent: #e66a63;
+  --accent-deep: #f08e88;
+  --route-line: #2e3632;
+
+  --tag-team: #a6cbe5;
+  --tag-team-bg: #1a2935;
+  --tag-team-line: #33536b;
+  --tag-solo: #eba676;
+  --tag-solo-bg: #2f2219;
+  --tag-solo-line: #6e4a2e;
+  --tag-role: #a3c7ab;
+  --tag-role-bg: #1c2620;
+  --tag-role-line: #3c5843;
+  --tag-stack: var(--ink-2);
+  --tag-stack-bg: var(--paper-3);
+  --tag-stack-line: var(--line);
+
+  --frame: #262d29;
+  --stripe: #1e2420;
+  --shadow: 0 18px 44px rgb(0 0 0 / 45%);
+}

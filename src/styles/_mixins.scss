@@ -1,0 +1,147 @@
+// 只放 mixin，數字從 _vars 取，全局注入為 m
+@use 'vars' as v;
+
+// 斷點
+
+// ≤1024px：雙欄疊單欄、隱藏 sticky 預覽
+@mixin stack {
+  @media (max-width: v.$bp-lg) {
+    @content;
+  }
+}
+
+// ≤900px：BUILD 列表隱藏縮圖欄
+@mixin compact {
+  @media (max-width: v.$bp-md) {
+    @content;
+  }
+}
+
+// ≤780px：rotate 歸零、nav 收成 hamburger
+@mixin mobile {
+  @media (max-width: v.$bp-sm) {
+    @content;
+  }
+}
+
+// Hero 專用斷點
+@mixin hero-lg {
+  @media (max-width: v.$bp-hero-lg) {
+    @content;
+  }
+}
+
+@mixin hero-md {
+  @media (max-width: v.$bp-hero-md) {
+    @content;
+  }
+}
+
+@mixin hero-sm {
+  @media (max-width: v.$bp-hero-sm) {
+    @content;
+  }
+}
+
+@mixin hero-short {
+  @media (max-height: v.$bp-hero-short) {
+    @content;
+  }
+}
+
+@mixin reduce-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// 只在滑鼠環境套用，免得觸控裝置 hover 卡住
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+// 版面
+
+@mixin container($width: v.$container) {
+  max-width: $width;
+  margin-inline: auto;
+  padding-inline: v.$gutter;
+}
+
+// 細線分隔的列表項
+@mixin ruled-row {
+  border-top: 1px solid var(--line);
+}
+
+// 用 ::after 把點擊範圍撐到至少 $min 高，版面不變
+// 相鄰目標間距須大於兩邊延伸量總和，否則會重疊
+@mixin hit-area($min: v.$hit-min) {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: max(100%, #{$min});
+    translate: 0 -50%;
+  }
+}
+
+// 字體
+
+// 等寬字 metadata（標籤、日期、數據）
+@mixin mono($size: v.$fs-meta, $tracking: 0.1em) {
+  font-family: var(--font-mono);
+  font-size: $size;
+  letter-spacing: $tracking;
+}
+
+// Editorial 標題
+@mixin display($size, $weight: 800) {
+  font-family: var(--font-display);
+  font-weight: $weight;
+  font-size: $size;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+// 中文大標只在空白與標點處換行
+// 一段放不下整行時才任意斷開，免得撐破容器
+@mixin heading-wrap {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+// 手寫體，僅限 MOVE / EXPLORE；中文落到霞鶩文楷
+// 字重 400 對應文楷已載入的字重，不會合成粗體
+@mixin hand($size: v.$fs-hand) {
+  font-family: var(--font-hand);
+  font-size: $size;
+  font-weight: 400;
+}
+
+// 圖像
+
+// 載入中的斜紋底
+@mixin stripes {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--stripe) 0 0.625rem,
+    var(--paper-2) 0.625rem 1.25rem
+  );
+}
+
+// 實體相片白框，僅 MOVE / EXPLORE
+@mixin photo-frame {
+  background: var(--frame);
+  border: 1px solid var(--line);
+  padding: 0.5rem;
+  box-shadow:
+    0 2px 0 var(--line),
+    var(--shadow);
+}

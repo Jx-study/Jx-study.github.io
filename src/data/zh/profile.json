@@ -1,0 +1,122 @@
+{
+  "name": {
+    "zh": "鄭錦鑫",
+    "en": "TEE JIN XIN",
+    "nickname": "Julian"
+  },
+  "headline": [
+    "things.",
+    "often.",
+    "further."
+  ],
+  "verbs": [
+    [
+      "Build",
+      "Ship",
+      "Debug"
+    ],
+    [
+      "Move",
+      "Climb",
+      "Ride"
+    ],
+    [
+      "Explore",
+      "Wander",
+      "Map"
+    ]
+  ],
+  "intro": "TBD ・ 自我介紹文案待補。",
+  "facts": [
+    {
+      "label": "姓名",
+      "value": "鄭錦鑫 Julian"
+    },
+    {
+      "label": "所在",
+      "value": "台灣"
+    },
+    {
+      "label": "來自",
+      "value": "馬來西亞"
+    },
+    {
+      "label": "學歷",
+      "value": "國立臺北科技大學 · 資訊工程"
+    }
+  ],
+  "heroPhotos": [
+    {
+      "src": "/hero/hero-1.jpg",
+      "alt": "玉山主峰山頂",
+      "width": 7952,
+      "height": 5304,
+      "caption": "玉山·20260908",
+      "rotate": 1.4,
+      "from": [
+        66,
+        -42
+      ],
+      "parallax": 14
+    },
+    {
+      "src": "/hero/hero-2.jpg",
+      "alt": "北海岸風景照",
+      "width": 4608,
+      "height": 3456,
+      "caption": "北海岸騎行·20251221",
+      "rotate": -2.0,
+      "from": [
+        78,
+        -26
+      ],
+      "parallax": 18
+    },
+    {
+      "src": "/hero/hero-3.jpg",
+      "alt": "國立臺北科技大學資訊工程系114學年度實務專題競賽佳作合影",
+      "width": 4032,
+      "height": 3024,
+      "caption": "專題佳作·20260611",
+      "rotate": -1.6,
+      "from": [
+        48,
+        56
+      ],
+      "parallax": 20,
+      "hideAt": 720
+    },
+    {
+      "src": "/hero/hero-4.jpg",
+      "alt": "114校運會 3000m 比賽（成績 11'18\"69）",
+      "width": 4284,
+      "height": 5712,
+      "caption": "3000m 11'18\"69·20250318",
+      "rotate": 1.8,
+      "from": [
+        60,
+        44
+      ],
+      "parallax": 24,
+      "hideAt": 720
+    }
+  ],
+  "contact": [
+    {
+      "label": "GITHUB",
+      "value": "github.com/Jx-study",
+      "href": "https://github.com/Jx-study"
+    },
+    {
+      "label": "EMAIL",
+      "value": "jinxintee@gmail.com",
+      "href": "mailto:jinxintee@gmail.com"
+    },
+    {
+      "label": "RESUME",
+      "value": "PDF · TBD",
+      "href": "#"
+    }
+  ],
+  "footerHeadline": "有任何想法 歡迎寫信聊聊"
+}

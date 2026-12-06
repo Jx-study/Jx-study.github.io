@@ -1,0 +1,58 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: v.$z-lightbox;
+  display: grid;
+  place-items: center;
+  padding: v.$gutter;
+  background: color-mix(in oklab, var(--paper) 94%, transparent);
+  backdrop-filter: blur(0.375rem);
+}
+
+// 鋪滿整層的關閉鈕，墊在內容之下
+.dismiss {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: zoom-out;
+}
+
+// 寬度同時受可用高度限制，矮視窗才不會把圖說擠出畫面
+.stage {
+  --lb-reserved: calc(#{v.$gutter} * 2 + 46px); // 上下 padding 加圖說與 gap
+  --lb-height: calc(100vh - var(--lb-reserved));
+
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  width: min(68.75rem, 100%, var(--lb-height) * 4 / 3);
+  pointer-events: none;
+}
+
+.figure {
+  border: 1px solid var(--line);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.25rem;
+  color: var(--ink-3);
+
+  @include m.mono(v.$fs-meta-xs, 0.1em);
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

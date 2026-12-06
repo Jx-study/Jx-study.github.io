@@ -1,0 +1,47 @@
+// 與 ThemeToggle 同一組軌道尺寸語言，選中塊用 --sage
+.track {
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: v.$radius-pill;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  transition: border-color v.$dur-fast ease;
+
+  @include m.hover {
+    border-color: var(--accent);
+  }
+}
+
+.option {
+  min-width: 1.75rem;
+  height: 1.375rem;
+  padding-inline: 0.5rem;
+  border-radius: v.$radius-pill;
+  color: var(--ink-3);
+  transition:
+    background v.$dur-fast ease,
+    color v.$dur-fast ease;
+
+  @include m.mono(v.$fs-meta-xs, 0.08em);
+
+  &[aria-checked='true'] {
+    background: var(--sage);
+    // 壓在 --sage 上，用底色才有對比
+    color: var(--paper);
+  }
+
+  @include m.mobile {
+    min-width: 2.5rem;
+    height: 1.875rem;
+  }
+}
+
+@include m.reduce-motion {
+  .track,
+  .option {
+    transition: none;
+  }
+}

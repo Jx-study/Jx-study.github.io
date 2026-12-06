@@ -1,0 +1,49 @@
+.list {
+  border-bottom: 1px solid var(--line);
+}
+
+.role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.625rem;
+}
+
+.stackList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.625rem;
+}
+
+// 分工標籤前的引導字，本身不是標籤
+.roleLabel {
+  color: var(--ink-3);
+
+  @include m.mono(v.$fs-meta-xs, 0.06em);
+}
+
+// role 是完整句子，另起一行免跟標籤黏在一起
+.roleText {
+  flex-basis: 100%;
+  color: var(--ink-2);
+
+  @include m.mono(v.$fs-meta-sm, 0.04em);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--line);
+
+  @include m.mono(v.$fs-meta-sm, 0.08em);
+
+  transition: color v.$dur-fast ease;
+}

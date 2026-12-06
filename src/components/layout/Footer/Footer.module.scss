@@ -1,0 +1,92 @@
+.footer {
+  margin-top: clamp(5.625rem, 12vw, 9.375rem);
+  border-top: 1px solid var(--line);
+  background: var(--paper-2);
+}
+
+.inner {
+  @include m.container;
+
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr 20rem;
+  gap: clamp(1.75rem, 4vw, 4rem);
+  align-items: end;
+
+  @include m.stack {
+    grid-template-columns: 1fr;
+  }
+}
+
+.headline {
+  @include m.display(clamp(1.625rem, 3.6vw, 2.875rem));
+  @include m.heading-wrap;
+
+  line-height: 1.06;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+.contact {
+  display: grid;
+  gap: 0.75rem;
+
+  @include m.mono(0.7813rem);
+}
+
+.contactRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.625rem;
+  transition: color v.$dur-fast ease;
+
+  @include m.hover {
+    color: var(--accent);
+  }
+}
+
+.contactLabel {
+  color: var(--ink-3);
+}
+
+.contactValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+// 左導覽、右署名，窄螢幕換行後署名落到下方
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: clamp(2.25rem, 5vw, 4rem);
+  color: var(--ink-3);
+
+  @include m.mono(v.$fs-meta-xs, 0.1em);
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.name {
+  margin: 0;
+}
+
+// 觸控時點擊範圍上下延伸
+// .nav 的 gap 大於兩列延伸量總和，換行不重疊
+.navLink {
+  @include m.mobile {
+    @include m.hit-area;
+  }
+}

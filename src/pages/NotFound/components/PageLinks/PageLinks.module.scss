@@ -1,0 +1,18 @@
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  padding-top: clamp(3rem, 7vw, 5.5rem);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+
+  @include m.mono(v.$fs-meta, 0.1em);
+
+  transition: color v.$dur-fast ease;
+}

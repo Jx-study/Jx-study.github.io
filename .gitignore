@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# 個人筆記
+Note/
+
+# Strava 匯出的 GPX 原檔，含精確座標
+gpx/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

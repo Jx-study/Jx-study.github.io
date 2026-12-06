@@ -1,75 +1,30 @@
-# React + TypeScript + Vite
+# Jx-study.github.io
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+鄭錦鑫（Julian）的個人作品集網站，收錄專案、運動紀錄與戶外活動。
 
-Currently, two official plugins are available:
+網站：https://jx-study.github.io/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 技術棧
 
-## React Compiler
+- React 19 + Vite + TypeScript
+- SCSS Modules，顏色走 CSS 變數，執行期切換深色模式
+- hash 路由（`#/build/codepulse`），GitHub Pages 沒有 SPA fallback
+- 介面支援中文與英文
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 開發
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev      # 本機開發伺服器
+npm run build    # 型別檢查並輸出到 dist/
+npm run lint     # ESLint
+npm run routes   # 從 gpx/ 產生 MOVE 頁首的路線資料
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`npm run routes` 讀取 repo 根目錄的 `gpx/`，這個資料夾含精確座標，不進版控。
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 內容
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+- 專案、運動數據、戶外紀錄、筆記放在 `src/data/<locale>/*.json`，`zh` 與 `en` 各一份
+- 介面文字放在 `src/i18n/ui.<locale>.ts`
+- 圖片放在 `public/`，路徑寫在 JSON；路徑為 `null` 時顯示佔位圖

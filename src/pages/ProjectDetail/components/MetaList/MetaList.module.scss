@@ -22,9 +22,8 @@
   @include m.mono(v.$fs-meta-xs, 0.06em);
 }
 
-// role 是完整句子，另起一行免跟標籤黏在一起
+// 專案出處，接在標籤後同一行
 .roleText {
-  flex-basis: 100%;
   color: var(--ink-2);
 
   @include m.mono(v.$fs-meta-sm, 0.04em);

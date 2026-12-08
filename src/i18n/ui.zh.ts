@@ -45,7 +45,7 @@ export const zh = {
   },
   build: {
     kicker: 'BUILD / 專案',
-    title: '做過的東西',
+    title: '做過的作品',
   },
   move: {
     kicker: 'MOVE / 訓練',

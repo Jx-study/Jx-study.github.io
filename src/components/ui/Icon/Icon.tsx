@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, LayoutGrid, Maximize2, Menu, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Footprints, LayoutGrid, Maximize2, Menu, Mountain, NotebookPen, X } from 'lucide-react'
 import s from './Icon.module.scss'
 
 // 語意名稱對應圖示，換圖示只改這張表
@@ -12,6 +12,9 @@ const ICONS = {
   menu: Menu,
   zoom: Maximize2,
   grid: LayoutGrid,
+  training: Footprints,
+  outdoor: Mountain,
+  notes: NotebookPen,
 } as const
 
 export type IconName = keyof typeof ICONS

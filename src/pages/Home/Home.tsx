@@ -40,6 +40,7 @@ export default function Home() {
             eyebrow={move.eyebrow}
             title="MOVE"
             linkLabel={ui.home.moveLink}
+            linkIcon="training"
           >
             {/* 只列已填數值的項目，全未填時出一行待補 */}
             {featuredStats.length > 0 ? (
@@ -64,6 +65,7 @@ export default function Home() {
               eyebrow={ui.home.exploreEyebrow}
               title="EXPLORE"
               linkLabel={ui.home.exploreLink}
+              linkIcon="outdoor"
             >
               <div className={home.photo}>
                 <PhotoFrame
@@ -84,7 +86,7 @@ export default function Home() {
           <SectionHeader
             eyebrow={ui.home.notesEyebrow}
             title={ui.home.notesTitle}
-            link={{ label: ui.home.notesLink, href: hrefFor('notes') }}
+            link={{ label: ui.home.notesLink, href: hrefFor('notes'), icon: 'notes' }}
           />
           <NoteList notes={featuredNotes} />
         </section>

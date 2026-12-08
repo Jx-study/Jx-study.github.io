@@ -11,6 +11,19 @@ interface ProjectDetailProps {
   slug: string
 }
 
+// 僅支援 **粗體** 與 `行內程式碼`，避免為了簡單排版引入完整 Markdown 解析器
+function renderInline(text: string) {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={i}>{part.slice(2, -2)}</strong>
+    }
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return <code key={i}>{part.slice(1, -1)}</code>
+    }
+    return part
+  })
+}
+
 export default function ProjectDetail({ slug }: ProjectDetailProps) {
   const { ui, content } = useLocale()
   const { projects } = content
@@ -59,7 +72,7 @@ export default function ProjectDetail({ slug }: ProjectDetailProps) {
             {/* 以 \n\n 分段，一段一個 p */}
             {section.body.split('\n\n').map((para) => (
               <p className={s.para} key={para.slice(0, 24)}>
-                {para}
+                {renderInline(para)}
               </p>
             ))}
           </section>

@@ -125,6 +125,20 @@
   font-size: v.$fs-prose;
   line-height: 1.75;
   text-wrap: pretty;
+
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  code {
+    padding: 0.1em 0.35em;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
 }
 
 // 上一個／下一個專案
